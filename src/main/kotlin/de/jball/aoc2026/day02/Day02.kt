@@ -22,7 +22,7 @@ class Day02(test: Boolean = false): AdventOfCodeDay<Int>(test, expected1 = 16, e
 			.sortedByDescending { [color, _] -> color.sortOrder }
 
 		return sortedProgram
-			.fold(Pair(Color.Red, 0)) { [previousColor, currentCount], (nextColor, nextColorCount) ->
+			.fold(Pair(Color.Red, 0)) { [previousColor, currentCount], [nextColor, nextColorCount] ->
 				val diffToNextColor = previousColor.next(nextColor)
 				val nextColorHopDistance = (nextColorCount-1)*6
 				Pair(nextColor,  currentCount + diffToNextColor + nextColorHopDistance)

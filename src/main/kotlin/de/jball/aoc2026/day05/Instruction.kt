@@ -1,5 +1,13 @@
 package de.jball.aoc2026.day05
 
+import de.jball.aoc2026.day05.instructions.Bksp
+import de.jball.aoc2026.day05.instructions.Compound
+import de.jball.aoc2026.day05.instructions.Divide
+import de.jball.aoc2026.day05.instructions.Input
+import de.jball.aoc2026.day05.instructions.Multiply
+import de.jball.aoc2026.day05.instructions.Octal
+import de.jball.aoc2026.day05.instructions.Replace
+
 abstract class Instruction: (String) -> String {
 	companion object {
 		fun parse(representation: String): Instruction {
@@ -28,57 +36,3 @@ abstract class Instruction: (String) -> String {
 	}
 }
 
-class Compound(val a: Instruction, val b: Instruction): Instruction() {
-	override fun invoke(p1: String): String {
-		return b.invoke(a.invoke(p1))
-	}
-}
-
-data object Noop : Instruction() {
-	override fun invoke(input: String): String {
-		return input
-	}
-}
-
-class Input(val representation: String) : Instruction() {
-	override fun invoke(input: String): String {
-		if (input == "0") {
-			return representation
-		}
-		return input + representation
-	}
-}
-
-data object Octal : Instruction() {
-	override fun invoke(input: String): String {
-		return String.format("%o", input.toInt())
-	}
-}
-
-data object Bksp : Instruction() {
-	override fun invoke(input: String): String {
-		return if (input.length > 1) {
-			input.substring(0, input.length - 1)
-		} else {
-			"0"
-		}
-	}
-}
-
-class Multiply(val factor: Int) : Instruction() {
-	override fun invoke(input: String): String {
-		return (input.toInt() * factor).toString()
-	}
-}
-
-class Divide(val divider: Int) : Instruction() {
-	override fun invoke(input: String): String {
-		return (input.toInt() / divider).toString()
-	}
-}
-
-class Replace(val source: String, val target: String): Instruction() {
-	override fun invoke(input: String): String {
-		return input.replace(source, target)
-	}
-}

@@ -1,9 +1,10 @@
 package de.jball.aoc2026.day05
 
 import de.jball.AdventOfCodeDay
+import de.jball.aoc2026.day05.instructions.NoOp
 
 class Day05(test: Boolean = false): AdventOfCodeDay<Int>(test, 4268, 35332647) {
-	val instructions = input[0].split(" ").map { Instruction.parse(it) } + Noop
+	val instructions = input[0].split(" ").map { Instruction.parse(it) } + NoOp
 
 	override fun part1(): Int {
 		val threeExecutions = instructions.flatMap { instruction ->

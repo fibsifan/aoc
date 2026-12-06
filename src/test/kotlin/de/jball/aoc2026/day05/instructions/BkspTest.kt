@@ -1,4 +1,4 @@
-package de.jball.aoc2026.day05
+package de.jball.aoc2026.day05.instructions
 
 import kotlin.test.Test
 import kotlin.test.assertEquals

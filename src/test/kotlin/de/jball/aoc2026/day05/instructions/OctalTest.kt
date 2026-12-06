@@ -1,4 +1,4 @@
-package de.jball.aoc2026.day05
+package de.jball.aoc2026.day05.instructions
 
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
